@@ -327,8 +327,7 @@ select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='htt
     <div class="si act" id="si1"><div class="sn">1</div><div class="sl">医院情報</div></div>
     <div class="si" id="si2"><div class="sn">2</div><div class="sl">患者情報</div></div>
     <div class="si" id="si3"><div class="sn">3</div><div class="sl">補綴詳細</div></div>
-    <div class="si" id="si4"><div class="sn">4</div><div class="sl">スキャンデータ</div></div>
-    <div class="si" id="si5"><div class="sn">5</div><div class="sl">納期・備考</div></div>
+    <div class="si" id="si5"><div class="sn">4</div><div class="sl">納期・備考</div></div>
   </div>
 </div>
 
@@ -337,7 +336,7 @@ select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='htt
 
   <div class="notice">
     <span style="font-size:16px;flex-shrink:0;margin-top:1px">ℹ️</span>
-    <span>全5ステップで入力します。<strong style="color:var(--req)">必須</strong>の項目を必ずご記入ください。医院名・医師名・電話番号は一度入力すると次回から候補が表示されます。</span>
+    <span>全4ステップで入力します。<strong style="color:var(--req)">必須</strong>の項目を必ずご記入ください。医院名・医師名・電話番号は一度入力すると次回から候補が表示されます。</span>
   </div>
 
   <!-- STEP 1 -->
@@ -532,44 +531,7 @@ select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='htt
       </div>
       <div class="nav">
         <button class="btn btn-s" onclick="prv(3)">← 患者情報</button>
-        <button class="btn btn-p" onclick="nxt(3)">スキャンデータへ →</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- STEP 4 -->
-  <div class="card" id="s4">
-    <div class="card-hd">
-      <div class="card-ico">📁</div>
-      <div><h2>STEP 4 ／ スキャンデータの共有</h2><p>口腔内スキャナーデータの送付方法をご選択ください</p></div>
-    </div>
-    <div class="card-bd">
-      <div class="fg" style="margin-bottom:20px">
-        <label>ファイル添付 <span class="opt">任意</span></label>
-        <div class="fa">
-          <input type="file" id="scanFile" accept=".stl,.ply,.dcm,.obj,.zip" onchange="showFN(this)">
-          <div class="fa-ico">📂</div>
-          <p><strong>クリックまたはドラッグ</strong>でファイルを選択</p>
-          <p style="margin-top:4px">対応形式：STL・PLY・DCM・OBJ・ZIP</p>
-          <p class="fa-nm" id="fa_nm"></p>
-        </div>
-        <p class="hint">大容量ファイルでアップロードできない場合は、メールに直接添付してご送付ください。</p>
-      </div>
-      <div class="row">
-        <div class="fg">
-          <label>使用スキャナー機種 <span class="opt">任意</span></label>
-          <input type="text" id="scanner" placeholder="例：iTero Element、3Shape TRIOS" autocomplete="off">
-          <div class="acl" id="ac_scanner"></div>
-        </div>
-        <div class="fg">
-          <label>スキャナー補足 <span class="opt">任意</span></label>
-          <input type="text" id="scannerNote" placeholder="例：ファイル形式：STL" autocomplete="off">
-          <div class="acl" id="ac_scannerNote"></div>
-        </div>
-      </div>
-      <div class="nav">
-        <button class="btn btn-s" onclick="prv(4)">← 補綴詳細</button>
-        <button class="btn btn-p" onclick="nxt(4)">納期・備考へ →</button>
+        <button class="btn btn-p" onclick="nxt(3)">納期・備考へ →</button>
       </div>
     </div>
   </div>
@@ -578,7 +540,7 @@ select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='htt
   <div class="card" id="s5">
     <div class="card-hd">
       <div class="card-ico">📅</div>
-      <div><h2>STEP 5 ／ 納期・備考</h2><p>納品希望日とその他ご要望をご入力ください</p></div>
+      <div><h2>STEP 4 ／ 納期・備考</h2><p>納品希望日とその他ご要望をご入力ください</p></div>
     </div>
     <div class="card-bd">
       <div class="row">
@@ -620,13 +582,26 @@ select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='htt
       </div>
       <div class="row one">
         <div class="fg">
+          <label>データ送信 <span class="opt">任意</span></label>
+          <div class="fa" style="padding:18px">
+            <input type="file" id="dataFiles" multiple accept=".stl,.ply,.dcm,.obj,.zip,.jpg,.jpeg,.png,.heic,.pdf" onchange="showDF(this)">
+            <div class="fa-ico" style="font-size:26px;margin-bottom:6px">📎</div>
+            <p><strong>タップしてファイルを選択</strong></p>
+            <p style="margin-top:4px">STL・PLY・DCM・OBJ・ZIP・写真・PDF（合計20MBまで）</p>
+            <p class="fa-nm" id="df_nm"></p>
+          </div>
+          <p class="hint">選択したファイルは指示書と一緒に送信されます。20MBを超える場合はメールに添付してご送付ください。</p>
+        </div>
+      </div>
+      <div class="row one">
+        <div class="fg">
           <label>指示書発行日 <span class="req">必須</span></label>
           <input type="date" id="issueDate" readonly style="background:#f0f4f8;cursor:not-allowed">
           <p class="hint">本日の日付が自動入力されます</p>
         </div>
       </div>
       <div class="nav">
-        <button class="btn btn-s" onclick="prv(5)">← スキャンデータ</button>
+        <button class="btn btn-s" onclick="prv(5)">← 補綴詳細</button>
         <button class="btn btn-p" onclick="showCfm()">入力内容を確認する →</button>
       </div>
     </div>
@@ -642,7 +617,7 @@ select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='htt
       <div class="cfm-sec"><div class="cfm-ttl">歯科医院情報</div><div id="cfm_c"></div></div>
       <div class="cfm-sec"><div class="cfm-ttl">患者情報</div><div id="cfm_p"></div></div>
       <div class="cfm-sec"><div class="cfm-ttl">補綴物の詳細</div><div id="cfm_pr"></div></div>
-      <div class="cfm-sec"><div class="cfm-ttl">スキャンデータ</div><div id="cfm_s"></div></div>
+      <div class="cfm-sec"><div class="cfm-ttl">送信データ</div><div id="cfm_s"></div></div>
       <div class="cfm-sec"><div class="cfm-ttl">納期・備考</div><div id="cfm_du"></div></div>
       <div style="background:#f0f7fb;border:1px solid #bde0f5;border-radius:10px;padding:16px 18px;margin:16px 0;">
         <p style="font-size:12px;color:#475569;line-height:1.7;margin-bottom:10px;">
@@ -814,7 +789,7 @@ var itemSeq = 0;
 // 補綴明細カード内プルダウンの選択肢
 var OPT_TYPE  = ["クラウン","インレー","ファイバーコア","メタルコア","ブリッジ","アンレー","硬質レジン前装冠","CRインレー","プロビジョナル","個人トレー","ナイトガード","マウスピース","インプラント上部構造","その他"];
 var OPT_MAT   = [
-  { group: "保険適用", items: ["CADCAM","PEEK","12％Pd","銀合金","ファイバー","硬質レジン","PMMA（暫間補綴）","トレーレジン"] },
+  { group: "保険適用", items: ["CADCAM","PEEK","12％Pd","銀合金","チタン","ファイバー","硬質レジン","PMMA（暫間補綴）","トレーレジン"] },
   { group: "自費",     items: ["モノリシックジルコニア","ジルコニアポーセレン","メタルセラミック","その他"] }
 ];
 var OPT_SHADE = ["無し","A1","A2","A3","A3.5","A4","B1","B2","B3","B4","C1","C2","C3","C4","D2","D3","D4","アイボリー","ホワイト","別途連絡"];
@@ -1012,9 +987,44 @@ function selR(el, gid) {
   document.querySelectorAll("#" + gid + " .rc").forEach(function(c){ c.classList.remove("sel"); });
   el.classList.add("sel");
 }
-function showFN(inp) {
-  var el = document.getElementById("fa_nm");
-  if (inp.files.length) { el.textContent = "📄 " + inp.files[0].name; el.style.display = "block"; }
+function escH(v){ return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+var DATA_MAX_BYTES = 20 * 1024 * 1024; // 送信データの上限（合計20MB）
+function dataFileList() {
+  var inp = document.getElementById("dataFiles");
+  return (inp && inp.files) ? Array.prototype.slice.call(inp.files) : [];
+}
+function dataTotalBytes() { return dataFileList().reduce(function(t, f){ return t + f.size; }, 0); }
+function fmtMB(b) { return (b / 1024 / 1024).toFixed(1) + "MB"; }
+function dataFileLabel() {
+  var fs = dataFileList();
+  if (!fs.length) return "";
+  var first = fs[0].name.length > 40 ? fs[0].name.slice(0, 38) + "…" : fs[0].name;
+  return fs.length > 1 ? first + " 他" + (fs.length - 1) + "件" : first;
+}
+function showDF(inp) {
+  var el = document.getElementById("df_nm");
+  var fs = dataFileList();
+  if (!fs.length) { el.style.display = "none"; el.textContent = ""; return; }
+  var total = dataTotalBytes();
+  if (total > DATA_MAX_BYTES) {
+    alert("選択したファイルの合計が" + fmtMB(total) + "あり、上限の20MBを超えています。\nファイルを減らすか、メールに添付してご送付ください。");
+    inp.value = ""; el.style.display = "none"; el.textContent = ""; return;
+  }
+  el.innerHTML = fs.map(function(f){ return "📄 " + escH(f.name) + "（" + fmtMB(f.size) + "）"; }).join("<br>");
+  el.style.display = "block";
+}
+function readDataFiles() {
+  return Promise.all(dataFileList().map(function(f) {
+    return new Promise(function(resolve, reject) {
+      var r = new FileReader();
+      r.onload = function() {
+        var s = String(r.result); var i = s.indexOf(",");
+        resolve({ name: f.name, mimeType: f.type || "application/octet-stream", size: f.size, data: s.slice(i + 1) });
+      };
+      r.onerror = function() { reject(r.error); };
+      r.readAsDataURL(f);
+    });
+  }));
 }
 
 // ─── バリデーション ───
@@ -1076,8 +1086,8 @@ function validate(step) {
   return ok;
 }
 
-function nxt(from) { if (!validate(from)) return; goTo(from + 1); }
-function prv(from) { goTo(from - 1); }
+function nxt(from) { if (!validate(from)) return; var n = from + 1; if (n === 4) n = 5; goTo(n); }  // STEP4（スキャンデータ）は廃止
+function prv(from) { var p = from - 1; if (p === 4) p = 3; goTo(p); }
 function goTo(s) {
   document.getElementById("s" + cur).classList.remove("act");
   cur = s;
@@ -1088,6 +1098,7 @@ function goTo(s) {
 function updP() {
   for (var i = 1; i <= 5; i++) {
     var e = document.getElementById("si" + i);
+    if (!e) continue;
     e.classList.remove("act", "done");
     if (i < cur) e.classList.add("done");
     else if (i === cur) e.classList.add("act");
@@ -1111,9 +1122,8 @@ function showCfm() {
   });
   prRows.push(["対合歯の状態", op ? op.textContent.trim() : "―"]);
   sec("cfm_pr", prRows);
-  var sf = document.getElementById("scanFile");
-  var fileName = (sf && sf.files && sf.files.length) ? sf.files[0].name : "―";
-  sec("cfm_s", [["添付ファイル",fileName],["スキャナー機種",gv("scanner")||"―"],["スキャナー補足",gv("scannerNote")||"―"]]);
+  var dfs = dataFileList();
+  sec("cfm_s", [["送信ファイル", dfs.length ? dfs.map(function(f){ return escH(f.name) + "（" + fmtMB(f.size) + "）"; }).join("<br>") : "なし"]]);
   var ms = document.getElementById("modelShip").checked;
   var dc = document.getElementById("dataCloud").checked;
   var shipText = (ms || dc) ? ((ms?"スキャンデータ":"") + (ms&&dc?" ／ ":"") + (dc?"石膏模型":"")) : "―";
@@ -1130,8 +1140,7 @@ function backEdit() {
 function collect() {
   var g = document.querySelector("#g_gender .rc.sel");
   var op = document.querySelector("#g_opposing .rc.sel");
-  var sf = document.getElementById("scanFile");
-  var fileName = (sf && sf.files && sf.files.length) ? sf.files[0].name : "";
+  var fileName = dataFileLabel();
   // 送信日時を自動記録（ボタン押下時点）
   var now = new Date();
   var pad = function(n){ return String(n).padStart(2,"0"); };
@@ -1160,7 +1169,12 @@ function doSub() {
   var ov = document.getElementById("ov");
   var btn = document.getElementById("subBtn");
   ov.classList.add("on"); btn.disabled = true;
-  fetch(GAS_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(fData) })
+  readDataFiles()
+    .then(function(files) {
+      var payload = JSON.parse(JSON.stringify(fData));
+      if (files.length) payload.dataFiles = files;  // ファイル本体（base64）は送信時のみ付与
+      return fetch(GAS_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
+    })
     .then(function() {
       ov.classList.remove("on");
       saveAC();
